@@ -27,7 +27,7 @@ const SOCIAL_LINKS = [
 const CONTACT_DETAILS = [
   { icon: Phone, label: 'تلفن', value: '۰۹۳۹۶۱۱۲۱۵۵', href: 'tel:+989396112155', direction: 'ltr' },
   { icon: MapPin, label: 'آدرس', value: 'تهران خ آزادی خ جیحون خ رنجبر خ نوری ک شاهکویی پلاک ۱۴ واحد ۴', href: null, direction: 'rtl' },
-  { icon: Hash, label: 'کد پستی', value: '135677611', href: null, direction: 'ltr' },
+  { icon: Hash, label: 'کد پستی', value: '1356776111', href: null, direction: 'ltr' },
   { icon: Mail, label: 'ایمیل', value: 'aa.noorik@gmail.com', href: 'mailto:aa.noorik@gmail.com', direction: 'ltr' },
 ] as const;
 

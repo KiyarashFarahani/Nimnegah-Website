@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { Palette, MonitorPlay, Trophy, Users, BookOpen, Clock } from 'lucide-react';
+import { Palette, MonitorPlay, Trophy, Users, BookOpen } from 'lucide-react';
 
 const FEATURES = [
   {
@@ -24,7 +24,7 @@ const FEATURES = [
 const STATS = [
   { icon: Users, value: '۱,۵۰۰+', label: 'سفارشات' },
   { icon: BookOpen, value: '۲', label: 'دوره آموزشی' },
-  { icon: Clock, value: '۳۰+', label: 'ساعت محتوا' },
+  { icon: Users, value: '۴۲۷+', label: 'دانشجو' },
   { icon: Trophy, value: '۹۵٪', label: 'رضایت مشتریان' },
 ];
 

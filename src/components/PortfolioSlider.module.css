@@ -1,0 +1,132 @@
+.section {
+  padding: 6rem 1rem;
+  overflow: hidden;
+  background: linear-gradient(#172554, #0a1628 50%, #172554);
+  color: white;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+.heading h2 { flex-shrink: 0; }
+.rule { height: 1px; flex: 1; background: linear-gradient(90deg, transparent, #38bdf84d, transparent); }
+
+.scene {
+  --card-width: 240px;
+  --depth: 265px;
+  position: relative;
+  width: min(1120px, 100%);
+  height: 560px;
+  margin: 0 auto;
+  perspective: 1450px;
+  perspective-origin: 50% 47%;
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.scene:active { cursor: grabbing; }
+.anchor {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--card-width);
+  aspect-ratio: 9 / 16;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+
+.ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(-1 * var(--depth))) rotateY(var(--rotation));
+  transition: transform 720ms cubic-bezier(0.2, 0.76, 0.24, 1);
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border: 5px solid #dbeafecc;
+  border-radius: 24px;
+  background: #060d1f;
+  backface-visibility: hidden;
+  transform: rotateY(var(--angle)) translateZ(var(--depth));
+  box-shadow: 0 22px 56px #0006;
+  pointer-events: auto;
+  transition: border-color 220ms, box-shadow 220ms;
+}
+
+.panel[data-active='true'] { pointer-events: auto; border-color: #eff6ff; box-shadow: 0 30px 70px #0008, 0 0 36px #3b82f622; }
+.panel img, .panel video { width: 100%; height: 100%; object-fit: contain; user-select: none; }
+.panel video { display: block; cursor: default; }
+
+.openViewer { position: relative; display: block; width: 100%; height: 100%; cursor: zoom-in; }
+.openViewer:focus-visible { outline: 3px solid #67e8f9; outline-offset: -4px; }
+.viewer { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: rgba(6, 13, 31, 0.96); color: white; }
+.viewer::backdrop { background: transparent; }
+.viewerMedia { position: absolute; inset: 64px 16px; display: flex; align-items: center; justify-content: center; }
+.sharedArtwork { position: relative; width: 100%; height: 100%; overflow: hidden; transform-origin: top left; }
+.sharedArtwork img, .sharedArtwork video { width: 100%; height: 100%; object-fit: contain; }
+.viewerMedia > .sharedArtwork { width: min(100%, calc((100dvh - 128px) * 9 / 16)); height: auto; aspect-ratio: 9 / 16; }
+.sharedArtwork video { position: absolute; inset: 0; z-index: 1; }
+.viewerImage, .viewerMedia video { object-fit: contain; width: 100%; height: 100%; }
+.viewerMedia video { display: block; }
+.closeViewer { position: absolute; z-index: 1; top: 12px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: #ffffff1a; cursor: pointer; }
+.closeViewer:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.35rem;
+  background: #ffffff0d;
+  border: 1px solid #ffffff1a;
+  border-radius: 20px;
+}
+
+.controls > button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  color: #93c5fd;
+  cursor: pointer;
+}
+
+.controls > button:hover { background: #3b82f626; color: white; }
+.controls button:focus-visible, .scene:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; }
+.dots { display: flex; align-items: center; direction: ltr; }
+.dots button { display: grid; place-items: center; width: 24px; height: 44px; cursor: pointer; }
+.dots span { width: 7px; height: 7px; border-radius: 9px; background: #ffffff40; transition: width 180ms, background 180ms; }
+.dots [aria-current='true'] span { width: 22px; background: #38bdf8; }
+.count { min-width: 42px; padding: 0 4px; direction: ltr; text-align: center; font-size: 12px; color: #cbd5e1; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  .section { padding: 4rem 0.75rem; }
+  .scene { --card-width: min(44vw, 200px); --depth: min(48vw, 215px); height: clamp(350px, 105vw, 480px); perspective: 980px; }
+  .panel { border-width: 4px; border-radius: 18px; }
+  .controls { gap: 0; padding: 0.25rem; }
+  .dots button { width: 22px; }
+}
+
+@media (max-width: 360px) {
+  .count { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring, .panel, .dots span { transition: none; }
+}

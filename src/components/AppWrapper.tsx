@@ -11,6 +11,7 @@ import Hero from './Hero';
 // Below-fold sections: dynamic-imported so their JS only loads on demand.
 const FeaturedCourses = dynamic(() => import('./FeaturedCourses'));
 const AboutAcademy = dynamic(() => import('./AboutAcademy'));
+const PortfolioSlider = dynamic(() => import('./PortfolioSlider'));
 const ContactUs = dynamic(() => import('./ContactUs'));
 const CTA = dynamic(() => import('./CTA'));
 
@@ -46,6 +47,7 @@ export default function AppWrapper() {
         <Hero />
         <FeaturedCourses />
         <AboutAcademy />
+        <PortfolioSlider />
         <ContactUs />
         <CTA />
       </main>

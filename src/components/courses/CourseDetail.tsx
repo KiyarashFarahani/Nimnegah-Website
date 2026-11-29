@@ -18,6 +18,7 @@ import {
 import type { SerializedEditorState } from 'lexical';
 import { formatPrice, formatDuration, formatLessonDuration, getPlainText, hasDiscount, discountPercent } from '@/lib/course-utils';
 import PriceBanner from '@/components/courses/PriceBanner';
+import CourseImageSlider, { type CourseSliderData } from '@/components/courses/CourseImageSlider';
 
 type Lesson = {
   id: string | number;
@@ -41,6 +42,8 @@ type Course = {
   status?: 'draft' | 'published' | 'coming_soon';
   thumbnail?: { url: string } | null;
   category?: { name: string } | null;
+  sliderOne?: CourseSliderData | null;
+  sliderTwo?: CourseSliderData | null;
 };
 
 function totalLessonsDuration(lessons: Lesson[]): number {
@@ -386,6 +389,11 @@ export default function CourseDetail({ slug }: { slug: string }) {
                   </p>
                 </div>
               </motion.div>
+
+              <div className="flex flex-col gap-x-6 lg:flex-row">
+                <CourseImageSlider slider={course.sliderOne} label="تصاویر دوره، بخش اول" />
+                <CourseImageSlider slider={course.sliderTwo} label="تصاویر دوره، بخش دوم" />
+              </div>
 
               {/* Lessons */}
               <motion.div

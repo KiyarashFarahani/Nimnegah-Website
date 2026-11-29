@@ -206,6 +206,26 @@ export interface Course {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Optional square image slider. Add and reorder images here; leave empty to hide it on the course page.
+   */
+  sliderOne?: {
+    title?: string | null;
+    /**
+     * Use 1:1 square images for the best fit. Images appear in the selected order.
+     */
+    images?: (number | Media)[] | null;
+  };
+  /**
+   * Optional square image slider. Add and reorder images here; leave empty to hide it on the course page.
+   */
+  sliderTwo?: {
+    title?: string | null;
+    /**
+     * Use 1:1 square images for the best fit. Images appear in the selected order.
+     */
+    images?: (number | Media)[] | null;
+  };
   price: number;
   /**
    * If set and higher than price, the original price will be shown with a strikethrough discount display
@@ -608,6 +628,18 @@ export interface CoursesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
   description?: T;
+  sliderOne?:
+    | T
+    | {
+        title?: T;
+        images?: T;
+      };
+  sliderTwo?:
+    | T
+    | {
+        title?: T;
+        images?: T;
+      };
   price?: T;
   originalPrice?: T;
   priceBanner?: T;

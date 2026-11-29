@@ -1,4 +1,27 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, GroupField } from 'payload'
+
+const courseSlider = (name: string, label: string): GroupField => ({
+  name,
+  type: 'group',
+  label,
+  admin: {
+    description: 'Optional square image slider. Add and reorder images here; leave empty to hide it on the course page.',
+  },
+  fields: [
+    { name: 'title', type: 'text', label: 'Slider title (optional)' },
+    {
+      name: 'images',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      filterOptions: { mimeType: { contains: 'image/' } },
+      admin: {
+        isSortable: true,
+        description: 'Use 1:1 square images for the best fit. Images appear in the selected order.',
+      },
+    },
+  ],
+})
 
 export const Courses: CollectionConfig = {
   slug: 'courses',
@@ -33,6 +56,8 @@ export const Courses: CollectionConfig = {
       name: 'description',
       type: 'richText',
     },
+    courseSlider('sliderOne', 'Course image slider 1'),
+    courseSlider('sliderTwo', 'Course image slider 2'),
     {
       name: 'price',
       type: 'number',

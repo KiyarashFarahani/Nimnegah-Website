@@ -1,5 +1,7 @@
 'use client'
 
+import { DashboardOverviewSkeleton } from '@/components/dashboard/LoadingSkeletons'
+
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -171,27 +173,6 @@ function PurchasedProductCard({ purchase, index }: { purchase: Purchase; index: 
   )
 }
 
-function LoadingSkeleton() {
-  return (
-    <div className="space-y-4 sm:space-y-6">
-      <div className="h-7 sm:h-8 w-40 sm:w-48 bg-white/10 rounded animate-pulse" />
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-6">
-        {[1, 2, 3].map((i) => (
-          <div key={i} className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden animate-pulse">
-            <div className="h-36 sm:h-44 bg-white/10" />
-            <div className="p-4 sm:p-5 space-y-3">
-              <div className="h-3 w-20 bg-white/10 rounded" />
-              <div className="h-5 w-3/4 bg-white/10 rounded" />
-              <div className="h-3 w-full bg-white/10 rounded" />
-              <div className="h-1.5 w-full bg-white/10 rounded-full" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
 export default function DashboardPage() {
   const [enrollments, setEnrollments] = useState<Enrollment[]>([])
   const [purchases, setPurchases] = useState<Purchase[]>([])
@@ -213,7 +194,7 @@ export default function DashboardPage() {
       .finally(() => setLoading(false))
   }, [])
 
-  if (loading) return <LoadingSkeleton />
+  if (loading) return <DashboardOverviewSkeleton />
 
   const hasAny = enrollments.length > 0 || purchases.length > 0
 

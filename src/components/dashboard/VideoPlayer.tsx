@@ -7,8 +7,8 @@ import 'plyr-react/plyr.css'
 const Plyr = dynamic(() => import('plyr-react').then((mod) => mod.Plyr), {
   ssr: false,
   loading: () => (
-    <div className="w-full h-full flex items-center justify-center bg-black">
-      <div className="w-8 h-8 border-2 border-blue-400/30 border-t-blue-400 rounded-full animate-spin" />
+    <div role="status" aria-busy="true" aria-label="در حال بارگذاری پخش‌کننده" className="w-full h-full flex items-center justify-center bg-black">
+      <div aria-hidden="true" className="w-8 h-8 border-2 border-blue-400/30 border-t-blue-400 rounded-full animate-spin" />
     </div>
   ),
 })

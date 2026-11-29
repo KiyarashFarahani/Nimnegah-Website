@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -12,7 +13,6 @@ import {
   Lock,
   ArrowRight,
   Tag,
-  CheckCircle2,
   Loader2,
 } from 'lucide-react';
 import type { SerializedEditorState } from 'lexical';
@@ -50,40 +50,6 @@ function totalLessonsDuration(lessons: Lesson[]): number {
   return lessons.reduce((acc, l) => acc + l.duration, 0);
 }
 
-/* ─── Loading Skeleton ─── */
-function LoadingSkeleton() {
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-950 to-blue-950">
-      <div className="pt-20 pb-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          {/* Hero skeleton */}
-          <div className="rounded-2xl h-64 sm:h-80 lg:h-96 bg-white/5 border border-white/10 animate-pulse mb-10" />
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-            {/* Main skeleton */}
-            <div className="lg:col-span-2 space-y-6">
-              <div className="h-8 w-3/4 bg-white/10 rounded animate-pulse" />
-              <div className="h-4 w-full bg-white/10 rounded animate-pulse" />
-              <div className="h-4 w-5/6 bg-white/10 rounded animate-pulse" />
-              <div className="h-4 w-2/3 bg-white/10 rounded animate-pulse" />
-              <div className="mt-8 space-y-3">
-                {[1, 2, 3, 4].map((i) => (
-                  <div key={i} className="h-16 bg-white/5 border border-white/10 rounded-xl animate-pulse" />
-                ))}
-              </div>
-            </div>
-            {/* Sidebar skeleton */}
-            <div className="space-y-4">
-              <div className="h-48 bg-white/5 border border-white/10 rounded-2xl animate-pulse" />
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/* ─── 404 State ─── */
 function NotFoundState() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-950 to-blue-950">
@@ -290,7 +256,7 @@ export default function CourseDetail({ slug }: { slug: string }) {
     setCouponError(null);
   }
 
-  if (loading) return <LoadingSkeleton />;
+  if (loading) return <DetailPageSkeleton label="در حال بارگذاری دوره" />;
   if (notFound || !course) return <NotFoundState />;
 
   const description = getPlainText(course.description) || 'توضیحاتی ثبت نشده است';

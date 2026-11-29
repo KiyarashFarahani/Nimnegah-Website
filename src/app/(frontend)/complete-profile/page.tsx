@@ -39,8 +39,8 @@ export default function CompleteProfilePage() {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 size={32} className="text-blue-400 animate-spin" />
+      <div role="status" aria-busy="true" aria-label="در حال بارگذاری حساب کاربری" className="min-h-screen flex items-center justify-center">
+        <Loader2 aria-hidden="true" size={32} className="text-blue-400 animate-spin" />
       </div>
     )
   }

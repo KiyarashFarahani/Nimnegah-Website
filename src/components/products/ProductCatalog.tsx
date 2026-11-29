@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
+import { CatalogSkeleton } from '@/components/ui/PageSkeletons';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, Paperclip } from 'lucide-react';
 import ProductCard from './ProductCard';
@@ -11,43 +12,6 @@ type Category = {
   name: string;
   slug: string;
 };
-
-function LoadingSkeleton() {
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-950 to-blue-950">
-      <div className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <div className="h-8 w-40 bg-white/10 rounded-full mx-auto mb-6" />
-            <div className="h-12 w-64 bg-white/10 rounded-lg mx-auto mb-6" />
-            <div className="h-1 w-20 bg-white/10 mx-auto mb-6 rounded-full" />
-            <div className="h-6 w-96 bg-white/10 rounded mx-auto" />
-          </div>
-
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="h-14 bg-white/5 border border-white/10 rounded-2xl" />
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="bg-white/5 border border-white/10 rounded-2xl overflow-hidden">
-                <div className="h-48 sm:h-52 bg-white/5 animate-pulse" />
-                <div className="p-6 space-y-4">
-                  <div className="h-6 w-3/4 bg-white/10 rounded animate-pulse" />
-                  <div className="h-4 w-full bg-white/10 rounded animate-pulse" />
-                  <div className="flex justify-between items-center pt-4 border-t border-white/5">
-                    <div className="h-6 w-24 bg-white/10 rounded animate-pulse" />
-                    <div className="h-8 w-20 bg-white/10 rounded-full animate-pulse" />
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 function EmptyState({ hasFilters }: { hasFilters: boolean }) {
   return (
@@ -112,7 +76,7 @@ export default function ProductCatalog() {
 
   const activeFiltersCount = [category].filter(Boolean).length;
 
-  if (loading) return <LoadingSkeleton />;
+  if (loading) return <CatalogSkeleton kind="products" />;
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-blue-950 to-blue-950">

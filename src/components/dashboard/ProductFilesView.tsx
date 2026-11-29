@@ -1,5 +1,7 @@
 'use client'
 
+import { ProductFilesSkeleton } from '@/components/dashboard/LoadingSkeletons'
+
 import { useState, useEffect, useCallback } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -222,22 +224,6 @@ function FileRow({
   )
 }
 
-function LoadingSkeleton() {
-  return (
-    <div className="space-y-4 sm:space-y-6">
-      <div className="h-7 sm:h-8 w-48 bg-white/10 rounded animate-pulse" />
-      <div className="rounded-2xl bg-white/5 border border-white/10 overflow-hidden">
-        <div className="h-40 sm:h-52 bg-white/5 animate-pulse" />
-        <div className="p-5 space-y-4">
-          {[1, 2, 3].map((i) => (
-            <div key={i} className="h-14 bg-white/5 rounded-xl animate-pulse" />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
 function ErrorState({ message }: { message: string }) {
   return (
     <div className="text-center py-16">
@@ -278,7 +264,7 @@ export default function ProductFilesView({ slug }: { slug: string }) {
       .finally(() => setLoading(false))
   }, [slug])
 
-  if (loading) return <LoadingSkeleton />
+  if (loading) return <ProductFilesSkeleton />
   if (error || !product) return <ErrorState message={error || 'محصول یافت نشد'} />
 
   const description = getPlainText(product.description as never) || 'توضیحاتی ثبت نشده'

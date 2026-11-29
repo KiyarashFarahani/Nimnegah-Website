@@ -38,14 +38,14 @@ const heroCardVariants = {
 
 function LoadingSkeleton() {
   return (
-    <section id="courses" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section id="courses" role="status" aria-busy="true" aria-label="در حال بارگذاری دوره‌های ویژه" className="relative py-24 sm:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-blue-950 via-blue-950 to-blue-950" />
-      <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="text-center mb-16">
+      <div aria-hidden="true" className="relative z-10 max-w-7xl mx-auto">
+        <div className="text-center mb-16 animate-pulse">
           <div className="h-8 w-32 bg-white/10 rounded-full mx-auto mb-6" />
           <div className="h-12 w-64 bg-white/10 rounded-lg mx-auto mb-6" />
           <div className="h-1 w-20 bg-white/10 mx-auto mb-6 rounded-full" />
-          <div className="h-6 w-96 bg-white/10 rounded mx-auto" />
+          <div className="h-6 w-96 max-w-full bg-white/10 rounded mx-auto" />
         </div>
         {/* Show 2-card skeleton as default */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">

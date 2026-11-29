@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { User, Phone, Save, Loader2, CheckCircle2 } from 'lucide-react'
+import { ProfileSkeleton } from '@/components/dashboard/LoadingSkeletons'
 import { useAuth } from '@/hooks/useAuth'
 
 export default function ProfilePage() {
@@ -47,13 +48,7 @@ export default function ProfilePage() {
     }
   }
 
-  if (authLoading) {
-    return (
-      <div className="flex items-center justify-center py-20">
-        <Loader2 size={24} className="text-blue-400 animate-spin" />
-      </div>
-    )
-  }
+  if (authLoading) return <ProfileSkeleton />
 
   if (!user) return null
 

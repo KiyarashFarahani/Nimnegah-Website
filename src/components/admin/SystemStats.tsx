@@ -190,6 +190,8 @@ export function SystemStats() {
   if (!stats) {
     return (
       <div
+        role="status"
+        aria-busy="true"
         style={{
           marginTop: '24px',
           padding: '24px',

@@ -1,5 +1,7 @@
 'use client'
 
+import { LessonSkeleton } from '@/components/dashboard/LoadingSkeletons'
+
 import { useEffect, useState, useCallback, useRef } from 'react'
 import { useParams } from 'next/navigation'
 import Link from 'next/link'
@@ -66,14 +68,6 @@ function NotEnrolledState() {
         مشاهده دوره‌ها
         <ArrowRight size={16} />
       </Link>
-    </div>
-  )
-}
-
-function LoadingSkeleton() {
-  return (
-    <div className="flex items-center justify-center py-20">
-      <Loader2 size={32} className="text-blue-400 animate-spin" />
     </div>
   )
 }
@@ -314,7 +308,7 @@ export default function LessonViewer() {
     return completedLessonsRef.current.has(Number(lessonId))
   }
 
-  if (loading) return <LoadingSkeleton />
+  if (loading) return <LessonSkeleton />
   if (!isEnrolled) return <NotEnrolledState />
   if (error) {
     return (

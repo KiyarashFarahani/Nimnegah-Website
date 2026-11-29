@@ -1,11 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import Image from 'next/image';
 import { useInView } from 'framer-motion';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
 import styles from './PortfolioSlider.module.css';
 import FullscreenArtwork from '@/components/ui/FullscreenArtwork';
+import SliderImage from '@/components/ui/SliderImage';
 
 const works = [
   { file: 'نیم-نگاه.jpg', alt: 'طراحی پوستر مراسم شهادت حضرت ام‌البنین' },
@@ -145,17 +145,22 @@ export default function PortfolioSlider() {
                   <div
                     className={styles.sharedArtwork}
                   >
-                  <Image
+                  <SliderImage
                     src={assetUrl(work.video ? 'video-poster.jpg' : work.file)}
                     alt={work.alt}
-                    fill
                     sizes={viewerOpen && active === index ? '100vw' : '(max-width: 700px) 44vw, 240px'}
-                    draggable={false}
                   />
                   {work.video && viewerOpen && active === index && (
                     <video src={assetUrl(work.file)} controls autoPlay playsInline aria-label={work.alt} />
                   )}
                   </div>
+                  {work.video && (
+                    <span aria-hidden="true" className={`pointer-events-none absolute inset-0 flex items-center justify-center ${viewerOpen ? 'invisible' : ''}`}>
+                      <span className="flex size-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm">
+                        <Play size={24} fill="currentColor" className="translate-x-px" />
+                      </span>
+                    </span>
+                  )}
                 </button>
               </div>
             ))}

@@ -1,9 +1,9 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import FullscreenArtwork from '@/components/ui/FullscreenArtwork';
+import SliderImage from '@/components/ui/SliderImage';
 
 export type CourseSliderData = {
   title?: string | null;
@@ -66,7 +66,7 @@ export default function CourseImageSlider({ slider, label }: { slider?: CourseSl
                 }}
               >
                 <div className="relative size-full">
-                  <Image src={image.url} alt={image.alt || `${slider?.title?.trim() || label}، تصویر ${(index + 1).toLocaleString('fa-IR')}`} fill sizes={preview?.index === index ? '100vw' : '(max-width: 640px) calc(100vw - 32px), 576px'} className="object-contain" draggable={false} />
+                  <SliderImage src={image.url} alt={image.alt || `${slider?.title?.trim() || label}، تصویر ${(index + 1).toLocaleString('fa-IR')}`} sizes={preview?.index === index ? '100vw' : '(max-width: 640px) calc(100vw - 32px), 576px'} />
                 </div>
               </button>
             </div>

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useInView } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Play } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './PortfolioSlider.module.css';
 import FullscreenArtwork from '@/components/ui/FullscreenArtwork';
 import SliderImage from '@/components/ui/SliderImage';
@@ -11,7 +11,6 @@ const works = [
   { file: 'نیم-نگاه.jpg', alt: 'طراحی پوستر مراسم شهادت حضرت ام‌البنین' },
   { file: '1405.jpg', alt: 'نمونه طراحی گرافیک نیم‌نگاه' },
   { file: 'نیم-نگاه (1).jpg', alt: 'نمونه پوستر هنری نیم‌نگاه' },
-  { file: 'IMG_5522.MP4', alt: 'نمونه طراحی متحرک نیم‌نگاه', video: true },
   { file: 'نیم-نگاه (2).jpg', alt: 'نمونه طراحی پوستر نیم‌نگاه' },
   { file: 'IMG_5521.JPG', alt: 'نمونه اثر گرافیکی نیم‌نگاه' },
 ];
@@ -85,7 +84,6 @@ export default function PortfolioSlider() {
         tabIndex={0}
         onKeyDown={(event) => {
           if (viewerOpen) return;
-          if ((event.target as HTMLElement).closest('video')) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
             event.preventDefault();
             move(event.key === 'ArrowLeft' ? 1 : -1);
@@ -93,7 +91,7 @@ export default function PortfolioSlider() {
         }}
         onPointerDown={(event) => {
           if (viewerOpen) return;
-          if ((event.target as HTMLElement).closest('video') || !event.isPrimary || event.button !== 0) return;
+          if (!event.isPrimary || event.button !== 0) return;
           swiped.current = false;
           pointerStart.current = { x: event.clientX, y: event.clientY };
         }}
@@ -142,25 +140,13 @@ export default function PortfolioSlider() {
                     setPreview({ element, bounds });
                   }}
                 >
-                  <div
-                    className={styles.sharedArtwork}
-                  >
-                  <SliderImage
-                    src={assetUrl(work.video ? 'video-poster.jpg' : work.file)}
-                    alt={work.alt}
-                    sizes={viewerOpen && active === index ? '100vw' : '(max-width: 700px) 44vw, 240px'}
-                  />
-                  {work.video && viewerOpen && active === index && (
-                    <video src={assetUrl(work.file)} controls autoPlay playsInline aria-label={work.alt} />
-                  )}
+                  <div className={styles.sharedArtwork}>
+                    <SliderImage
+                      src={assetUrl(work.file)}
+                      alt={work.alt}
+                      sizes={viewerOpen && active === index ? '100vw' : '(max-width: 700px) 44vw, 240px'}
+                    />
                   </div>
-                  {work.video && (
-                    <span aria-hidden="true" className={`pointer-events-none absolute inset-0 flex items-center justify-center ${viewerOpen ? 'invisible' : ''}`}>
-                      <span className="flex size-14 items-center justify-center rounded-full border border-white/30 bg-black/50 text-white backdrop-blur-sm">
-                        <Play size={24} fill="currentColor" className="translate-x-px" />
-                      </span>
-                    </span>
-                  )}
                 </button>
               </div>
             ))}

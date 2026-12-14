@@ -360,6 +360,14 @@ export interface Product {
   thumbnail?: (number | null) | Media;
   category?: (number | null) | Category;
   /**
+   * Upload a finished wide banner to display at full content width above the slider.
+   */
+  showcaseBanner?: (number | null) | Media;
+  /**
+   * Add public slider images in display order. Matching portrait proportions work best.
+   */
+  showcaseImages?: (number | Media)[] | null;
+  /**
    * Draft products are hidden from the public catalog.
    */
   status?: ('draft' | 'published' | 'coming_soon') | null;
@@ -776,6 +784,8 @@ export interface ProductsSelect<T extends boolean = true> {
   originalPrice?: T;
   thumbnail?: T;
   category?: T;
+  showcaseBanner?: T;
+  showcaseImages?: T;
   status?: T;
   files?: T;
   updatedAt?: T;

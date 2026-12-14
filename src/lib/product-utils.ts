@@ -1,4 +1,7 @@
 import type { SerializedEditorState } from 'lexical'
+import type { Media } from '@/payload-types'
+
+type ShowcaseMedia = number | Pick<Media, 'id' | 'url' | 'alt' | 'mimeType' | 'width' | 'height'>
 
 export type ProductFile = {
   id: number
@@ -17,6 +20,8 @@ export type Product = {
   status?: 'draft' | 'published' | 'coming_soon'
   thumbnail?: { url: string } | null
   category?: { name: string } | null
+  showcaseBanner?: ShowcaseMedia | null
+  showcaseImages?: ShowcaseMedia[] | null
   files?: ProductFile[]
   filesCount?: number
 }

@@ -58,6 +58,28 @@ export const Products: CollectionConfig = {
       relationTo: 'categories',
     },
     {
+      name: 'showcaseBanner',
+      label: 'Product showcase banner',
+      type: 'upload',
+      relationTo: 'media',
+      filterOptions: { mimeType: { contains: 'image/' } },
+      admin: {
+        description: 'Upload a finished wide banner to display at full content width above the slider.',
+      },
+    },
+    {
+      name: 'showcaseImages',
+      label: 'Product showcase images',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      filterOptions: { mimeType: { contains: 'image/' } },
+      admin: {
+        isSortable: true,
+        description: 'Add public slider images in display order. Matching portrait proportions work best.',
+      },
+    },
+    {
       name: 'status',
       type: 'select',
       defaultValue: 'draft',

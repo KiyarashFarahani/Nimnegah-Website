@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { DetailPageSkeleton } from '@/components/ui/PageSkeletons';
+import ProductShowcase from '@/components/products/ProductShowcase';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -14,22 +15,8 @@ import {
   Loader2,
   ShieldCheck,
 } from 'lucide-react';
-import type { SerializedEditorState } from 'lexical';
 import { formatPrice, getPlainText, hasDiscount, discountPercent } from '@/lib/course-utils';
-import { formatFileSize, type ProductFile } from '@/lib/product-utils';
-
-type Product = {
-  id: string | number;
-  title: string;
-  slug: string;
-  description?: SerializedEditorState;
-  price: number;
-  originalPrice?: number | null;
-  status?: 'draft' | 'published' | 'coming_soon';
-  thumbnail?: { url: string } | null;
-  category?: { name: string } | null;
-  files?: ProductFile[];
-};
+import { formatFileSize, type Product, type ProductFile } from '@/lib/product-utils';
 
 function NotFoundState() {
   return (
@@ -293,7 +280,7 @@ export default function ProductDetail({ slug }: { slug: string }) {
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
             {/* Left: Description + Files */}
-            <div className="order-2 lg:order-1 lg:col-span-2">
+            <div className="order-2 min-w-0 lg:order-1 lg:col-span-2">
               <motion.div
                 initial={{ opacity: 0, y: 15 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -306,6 +293,8 @@ export default function ProductDetail({ slug }: { slug: string }) {
                   </p>
                 </div>
               </motion.div>
+
+              <ProductShowcase banner={product.showcaseBanner} images={product.showcaseImages} title={product.title} />
 
               {/* Files */}
               <motion.div

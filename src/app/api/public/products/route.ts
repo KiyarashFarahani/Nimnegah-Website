@@ -9,6 +9,7 @@ export async function GET() {
     const products = await payload.find({
       collection: 'products',
       depth: 1,
+      select: { showcaseBanner: false, showcaseImages: false },
       where: {
         status: {
           in: ['published', 'coming_soon'],

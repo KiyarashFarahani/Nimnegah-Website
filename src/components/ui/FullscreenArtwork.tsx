@@ -12,6 +12,23 @@ type Props = {
   onClose: () => void;
 };
 
+function frameWithinStage(bounds: DOMRect, stageBounds: DOMRect) {
+  return {
+    left: bounds.left - stageBounds.left,
+    top: bounds.top - stageBounds.top,
+    width: bounds.width,
+    height: bounds.height,
+  };
+}
+
+function positionArtwork(artwork: HTMLDivElement, frame: ReturnType<typeof frameWithinStage>) {
+  artwork.style.position = 'absolute';
+  artwork.style.left = `${frame.left}px`;
+  artwork.style.top = `${frame.top}px`;
+  artwork.style.width = `${frame.width}px`;
+  artwork.style.height = `${frame.height}px`;
+}
+
 export default function FullscreenArtwork({ artwork, sourceBounds, aspectRatio = 1, onClose }: Props) {
   const viewer = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -35,24 +52,31 @@ export default function FullscreenArtwork({ artwork, sourceBounds, aspectRatio =
     // Move the loaded element itself; restore its original React-owned parent on close.
     destinationStage.appendChild(artwork);
     artwork.classList.add(styles.artwork);
-    artwork.style.setProperty('--artwork-ratio', String(aspectRatio));
-    const destination = artwork.getBoundingClientRect();
+    const restoreStyle = () => {
+      if (previousStyle === null) artwork.removeAttribute('style');
+      else artwork.setAttribute('style', previousStyle);
+    };
+    const setFullscreenStyle = () => {
+      restoreStyle();
+      artwork.style.setProperty('--artwork-ratio', String(aspectRatio));
+    };
+    setFullscreenStyle();
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const stageBounds = destinationStage.getBoundingClientRect();
+      const destination = frameWithinStage(artwork.getBoundingClientRect(), stageBounds);
+      // Resize the frame so object-fit can preserve the artwork's aspect ratio at every size.
+      positionArtwork(artwork, frameWithinStage(source, stageBounds));
       animate(dialog, { backgroundColor: ['rgba(6, 13, 31, 0)', 'rgba(6, 13, 31, 0.96)'] }, { duration: 0.5 });
       transition.current = animate(artwork, {
-        x: [source.x - destination.x, 0],
-        y: [source.y - destination.y, 0],
-        scaleX: [source.width / destination.width, 1],
-        scaleY: [source.height / destination.height, 1],
+        ...destination,
         borderRadius: ['20px', '0px'],
-      }, { duration: 0.55, ease: [0.22, 1, 0.36, 1] });
+      }, { duration: 0.55, ease: [0.22, 1, 0.36, 1], onComplete: setFullscreenStyle });
     }
     return () => {
       transition.current?.stop();
       parent.insertBefore(artwork, nextSibling);
       artwork.classList.remove(styles.artwork);
-      if (previousStyle === null) artwork.removeAttribute('style');
-      else artwork.setAttribute('style', previousStyle);
+      restoreStyle();
       document.body.style.overflow = previousOverflow;
       dialog.close();
       originalParent.current = null;
@@ -65,14 +89,12 @@ export default function FullscreenArtwork({ artwork, sourceBounds, aspectRatio =
     transition.current?.stop();
     const target = originalParent.current;
     if (artwork && target && stage.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      const destination = target.getBoundingClientRect();
-      const parent = stage.current.getBoundingClientRect();
+      const stageBounds = stage.current.getBoundingClientRect();
+      const destination = frameWithinStage(target.getBoundingClientRect(), stageBounds);
+      positionArtwork(artwork, frameWithinStage(artwork.getBoundingClientRect(), stageBounds));
       animate(viewer.current!, { backgroundColor: 'rgba(6, 13, 31, 0)' }, { duration: 0.35 });
       const animation = animate(artwork, {
-        x: destination.x - (parent.x + artwork.offsetLeft),
-        y: destination.y - (parent.y + artwork.offsetTop),
-        scaleX: destination.width / artwork.offsetWidth,
-        scaleY: destination.height / artwork.offsetHeight,
+        ...destination,
         borderRadius: '20px',
       }, { duration: 0.35, ease: [0.4, 0, 0.2, 1] });
       transition.current = animation;
